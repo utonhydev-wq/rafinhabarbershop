@@ -1,0 +1,6 @@
+{
+  "name": "Rafinha Barber Shop",
+  "description": "Barbearia moderna na Av. dos Guararapes, 920. Agendamento rápido pelo WhatsApp, horários em tempo real e atendimento de precisão.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
