@@ -1,4 +1,4 @@
-import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { ChatAgentWidget } from './components/ChatAgentWidget';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
@@ -24,7 +24,7 @@ export default function App() {
       </main>
 
       <Footer />
-      <FloatingWhatsApp />
+      <ChatAgentWidget status={liveStatus} />
     </div>
   );
 }
