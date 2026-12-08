@@ -54,13 +54,13 @@ export function HeroSection({ status }: HeroSectionProps) {
           horários em tempo real e garanta sua cadeira sem espera pelo WhatsApp.
         </p>
 
-        {/* 6. Centered Action CTAs */}
-        <div className="mt-6 flex w-full max-w-sm flex-col items-center gap-3">
+        {/* 6. Centered Action CTAs (stacked full-width on phone, side-by-side on tablet/desktop) */}
+        <div className="mt-6 flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:max-w-none sm:flex-row">
           <a
             href={GENERAL_BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="cta-shimmer-track inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#16A34A] px-6 py-3 text-sm sm:text-base font-semibold text-white whitespace-nowrap transition-all duration-200 hover:bg-[#15803D] active:scale-[0.98]"
+            className="cta-shimmer-track inline-flex min-h-[48px] w-full sm:w-auto sm:min-w-[228px] items-center justify-center gap-2.5 rounded-lg bg-[#16A34A] px-6 py-3 text-sm sm:text-base font-semibold text-white whitespace-nowrap transition-[background-color,transform] duration-250 hover:-translate-y-0.5 hover:bg-[#15803D] active:scale-[0.98]"
           >
             <WhatsAppIcon className="h-5 w-5 shrink-0" />
             <span>Agendar no WhatsApp</span>
@@ -70,7 +70,7 @@ export function HeroSection({ status }: HeroSectionProps) {
             href={BRAND.mapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg border border-white/[0.14] bg-[#141418] px-6 py-3 text-sm sm:text-base font-medium text-[#F4F2EE] whitespace-nowrap transition-all duration-200 hover:border-amber-400/50 hover:bg-[#1A1A20] active:scale-[0.98]"
+            className="inline-flex min-h-[48px] w-full sm:w-auto sm:min-w-[184px] items-center justify-center gap-2.5 rounded-lg border border-white/[0.14] bg-[#121216] px-6 py-3 text-sm sm:text-base font-medium text-[#F4F2EE] whitespace-nowrap transition-[border-color,background-color,transform] duration-250 hover:-translate-y-0.5 hover:border-amber-400/55 hover:bg-[#191920] active:scale-[0.98]"
           >
             <GoogleMapsPinIcon className="h-4.5 w-4.5 shrink-0 text-amber-400" />
             <span>Como chegar</span>

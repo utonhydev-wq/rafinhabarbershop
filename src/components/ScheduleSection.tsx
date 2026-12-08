@@ -13,9 +13,9 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
   return (
     <section
       id="horarios"
-      className="relative overflow-hidden scroll-mt-20 border-b border-white/[0.08] bg-[#0E0E12] py-14 sm:py-24"
+      className="relative overflow-hidden scroll-mt-20 border-b border-white/[0.08] bg-[#0E0E12] py-14 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-6xl lg:px-8">
         <ScrollReveal>
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-[#D4A154]">
@@ -33,10 +33,10 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
           </div>
         </ScrollReveal>
 
-        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-8">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2 lg:items-stretch lg:gap-8">
           {/* Left column: Centered "Agora na barbearia" Live Card */}
-          <ScrollReveal className="lg:col-span-5">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#121216] p-5 sm:p-6">
+          <ScrollReveal className="h-full">
+            <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#121216] p-5 sm:p-6 transition-[transform,border-color] duration-250 ease-out hover:-translate-y-0.5 hover:border-white/15">
               {/* Thin amber top corner brackets */}
               <div
                 aria-hidden="true"
@@ -58,13 +58,13 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
               </div>
 
               {/* Centered Core Body */}
-              <div className="flex flex-col items-center py-6 text-center">
+              <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
                 <StatusBadge status={status} variant="pill" />
 
                 <h3
                   className="mt-5 font-display font-bold uppercase tracking-tight text-[#F4F2EE] leading-[1.1]"
                   style={{
-                    fontSize: 'clamp(1.25rem, 4vw, 1.55rem)',
+                    fontSize: 'clamp(1.25rem, 3.6vw, 1.55rem)',
                     textWrap: 'balance',
                   }}
                 >
@@ -87,7 +87,7 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
                   href={GENERAL_BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#16A34A] px-5 py-3 text-sm sm:text-base font-semibold text-white whitespace-nowrap transition-all duration-200 hover:bg-[#15803D] active:scale-[0.98]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-lg bg-[#16A34A] px-5 py-3 text-sm sm:text-base font-semibold text-white whitespace-nowrap transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#15803D] active:scale-[0.98]"
                 >
                   <WhatsAppIcon className="h-5 w-5 shrink-0" />
                   <span>Agendar no WhatsApp</span>
@@ -97,8 +97,8 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
           </ScrollReveal>
 
           {/* Right column: Full Weekly Grid */}
-          <ScrollReveal delayMs={60} className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#141418]">
+          <ScrollReveal delayMs={40} className="h-full">
+            <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121216] transition-[transform,border-color] duration-250 ease-out hover:-translate-y-0.5 hover:border-white/15">
               <CornerBrackets size="w-2.5 h-2.5" color="border-[#D4A154]/35" />
 
               <div className="flex items-center justify-between border-b border-white/[0.08] px-5 py-4 sm:px-6">
@@ -110,7 +110,7 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
                 </span>
               </div>
 
-              <ul className="divide-y divide-white/[0.06]">
+              <ul className="flex flex-1 flex-col justify-between divide-y divide-white/[0.06]">
                 {WEEKLY_SCHEDULE.map((row) => {
                   const isToday = row.dayIndex === status.dayIndex;
 
@@ -118,7 +118,7 @@ export function ScheduleSection({ status }: ScheduleSectionProps) {
                     <li
                       key={row.dayIndex}
                       aria-current={isToday ? 'date' : undefined}
-                      className={`flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4 transition-colors ${
+                      className={`flex flex-1 flex-col justify-center gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4 transition-colors ${
                         isToday ? 'bg-[#D4A154]/[0.09]' : ''
                       }`}
                     >

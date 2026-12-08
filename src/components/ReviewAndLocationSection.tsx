@@ -16,11 +16,11 @@ export function ReviewAndLocationSection() {
       {/* Avalie no Google */}
       <section
         id="avaliar"
-        className="relative overflow-hidden scroll-mt-20 border-b border-white/[0.08] py-14 sm:py-24"
+        className="relative overflow-hidden scroll-mt-20 border-b border-white/[0.08] py-14 sm:py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-6xl lg:px-8">
           <ScrollReveal>
-            <div className="relative overflow-hidden rounded-2xl border border-[#D4A154]/25 bg-[#141418] p-6 sm:p-10 lg:p-12">
+            <div className="relative overflow-hidden rounded-2xl border border-[#D4A154]/25 bg-[#121216] p-6 sm:p-9 lg:p-12 transition-[border-color] duration-250 hover:border-[#D4A154]/40">
               <div
                 aria-hidden="true"
                 className="architectural-grid pointer-events-none absolute inset-0 opacity-35"
@@ -68,7 +68,7 @@ export function ReviewAndLocationSection() {
                     href={BRAND.googleReviewUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#D4A154] px-6 py-3 text-sm sm:text-base font-semibold text-[#0B0B0D] whitespace-nowrap transition-all duration-200 hover:bg-[#E2B46A] active:scale-[0.98]"
+                    className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#D4A154] px-6 py-3 text-sm sm:text-base font-semibold text-[#0B0B0D] whitespace-nowrap transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#E2B46A] active:scale-[0.98]"
                   >
                     <GoogleStarIcon className="h-4.5 w-4.5 shrink-0" />
                     <span>Deixar avaliação no Google</span>
@@ -84,9 +84,9 @@ export function ReviewAndLocationSection() {
       {/* Localização & Contato */}
       <section
         id="localizacao"
-        className="relative overflow-hidden scroll-mt-20 border-b border-white/[0.08] bg-[#0E0E12] py-14 sm:py-24"
+        className="relative overflow-hidden scroll-mt-20 border-b border-white/[0.08] bg-[#0E0E12] py-14 sm:py-20 lg:py-24"
       >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:max-w-6xl lg:px-8">
           <ScrollReveal>
             <div className="max-w-2xl">
               <p className="text-sm font-medium text-[#D4A154]">
@@ -107,7 +107,7 @@ export function ReviewAndLocationSection() {
           <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
             {/* Address Highlight Card */}
             <ScrollReveal delayMs={40} className="lg:col-span-7">
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#141418] p-6 sm:p-8">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121216] p-6 sm:p-8 transition-[transform,border-color] duration-250 ease-out hover:-translate-y-0.5 hover:border-[#D4A154]/35">
                 <CornerBrackets size="w-3 h-3" color="border-[#D4A154]/45" />
 
                 <div>
@@ -130,12 +130,12 @@ export function ReviewAndLocationSection() {
                   </p>
                 </div>
 
-                <div className="mt-7 pt-5 border-t border-white/[0.06]">
+                <div className="mt-7 border-t border-white/[0.06] pt-5">
                   <a
                     href={BRAND.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#F4F2EE] px-5 py-3 text-sm font-semibold text-[#0B0B0D] whitespace-nowrap transition-all duration-200 hover:bg-[#D4A154] active:scale-[0.98]"
+                    className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-lg bg-[#F4F2EE] px-5 py-3 text-sm font-semibold text-[#0B0B0D] whitespace-nowrap transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-[#D4A154] active:scale-[0.98]"
                   >
                     <GoogleMapsPinIcon className="h-4.5 w-4.5 shrink-0" />
                     <span>Abrir rota no Google Maps</span>
@@ -145,14 +145,14 @@ export function ReviewAndLocationSection() {
               </div>
             </ScrollReveal>
 
-            {/* Direct Channels Stack */}
-            <div className="flex flex-col gap-5 lg:col-span-5">
-              <ScrollReveal delayMs={80} className="flex-1">
+            {/* Direct Channels: 1 col mobile, 2 cols tablet, stacked 5 cols desktop */}
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+              <ScrollReveal delayMs={80} className="h-full">
                 <a
                   href={GENERAL_BOOKING_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#141418] p-6 transition-all duration-250 hover:-translate-y-0.5 hover:border-emerald-500/45 active:scale-[0.98]"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121216] p-6 transition-[transform,border-color] duration-250 ease-out hover:-translate-y-0.5 hover:border-emerald-500/45 active:scale-[0.98]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-2.5 text-emerald-400">
@@ -175,12 +175,12 @@ export function ReviewAndLocationSection() {
                 </a>
               </ScrollReveal>
 
-              <ScrollReveal delayMs={120} className="flex-1">
+              <ScrollReveal delayMs={120} className="h-full">
                 <a
                   href={BRAND.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#141418] p-6 transition-all duration-250 hover:-translate-y-0.5 hover:border-[#D4A154]/50 active:scale-[0.98]"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.08] bg-[#121216] p-6 transition-[transform,border-color] duration-250 ease-out hover:-translate-y-0.5 hover:border-[#D4A154]/50 active:scale-[0.98]"
                 >
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex items-center gap-2.5 text-[#D4A154]">

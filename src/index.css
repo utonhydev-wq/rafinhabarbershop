@@ -165,35 +165,30 @@
   will-change: transform, opacity;
 }
 
-/* Live open status soft pulse */
-@keyframes live-status-pulse {
-  0% {
+/* Unified gentle 4-second soft pulse for live "Aberto agora" dot & floating WhatsApp */
+@keyframes soft-pulse {
+  0%,
+  58% {
     transform: scale(1);
-    opacity: 0.65;
-  }
-  70% {
-    transform: scale(2.15);
     opacity: 0;
+  }
+  62% {
+    transform: scale(1);
+    opacity: 0.55;
   }
   100% {
-    transform: scale(2.15);
+    transform: scale(2.05);
     opacity: 0;
   }
 }
 
-.animate-live-pulse {
-  animation: live-status-pulse 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-  will-change: transform, opacity;
-}
-
-/* Floating WhatsApp button gentle 4-second periodic pulse */
-@keyframes wa-gentle-pulse {
+@keyframes wa-soft-pulse {
   0%,
-  72% {
+  65% {
     transform: scale(1);
     opacity: 0;
   }
-  75% {
+  70% {
     transform: scale(1);
     opacity: 0.45;
   }
@@ -203,8 +198,13 @@
   }
 }
 
+.animate-live-pulse {
+  animation: soft-pulse 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
 .animate-wa-pulse {
-  animation: wa-gentle-pulse 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation: wa-soft-pulse 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
   will-change: transform, opacity;
 }
 

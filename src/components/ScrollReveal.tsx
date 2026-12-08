@@ -46,11 +46,15 @@ export function ScrollReveal({
     return () => observer.disconnect();
   }, []);
 
+  const clampedDelay = Math.min(Math.max(delayMs, 0), 240);
+
   return (
     <div
       ref={ref}
       className={`reveal ${className}`}
-      style={delayMs > 0 ? { transitionDelay: `${delayMs}ms` } : undefined}
+      style={
+        clampedDelay > 0 ? { transitionDelay: `${clampedDelay}ms` } : undefined
+      }
     >
       {children}
     </div>
